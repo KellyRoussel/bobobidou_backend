@@ -21,7 +21,7 @@ Dependencies are managed with Poetry (`pyproject.toml` + `poetry.lock`, both com
 
 ## Architecture
 
-- `main.py`: app and routers, `/health`. No CORS (mobile app and server-rendered pages only)
+- `main.py`: app and routers, `/health`, `/health/db` (`SELECT 1`, called daily by the Cloud Scheduler job of `infra/scheduler.tf` so the free Supabase project is not paused). No CORS (mobile app and server-rendered pages only)
 - `endpoints/`: `authentication.py` (Google login, code exchange, refresh), `bobobidou.py` (`/bobobidou/ingredients`, `/bobobidou/subscription`, `DELETE /bobobidou/account`), `revenuecat.py` (RevenueCat webhook, authenticated by its `Authorization` header, not our JWTs), `account_deletion.py` (HTML pages at `/account/delete`, Google sign-in → confirmation, the fresh Google token is revoked)
 - `dependencies/`: `tokens.py` (JWT create/decode), `auth_handler.py` (Bearer dependency, sets `request.state.user_id`), `google_auth_service.py`, `photo_quota_service.py`, `subscription_service.py`, `account_service.py`
 - `models/database_models.py`: SQLAlchemy models, all in the `bobobidou` Postgres schema

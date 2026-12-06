@@ -65,7 +65,8 @@ L'infrastructure est décrite dans [`infra/`](../infra/) :
 - le compte `bobobidou-builder`, qui construit les images avec le seul rôle `roles/run.builder`. Le compte Compute par défaut n'est pas utilisé : il a `roles/editor` sur le projet, et quiconque lance un build avec un compte en obtient les droits ;
 - le dépôt Artifact Registry `cloud-run-source-deploy`, qui ne garde que les dernières images (0,5 Go gratuits) ;
 - le service Cloud Run : 0 à 2 instances, 1 CPU, 512 Mo, variables et secrets, accès public ;
-- le déploiement depuis GitHub Actions ([`infra/github.tf`](../infra/github.tf), étape 5).
+- le déploiement depuis GitHub Actions ([`infra/github.tf`](../infra/github.tf), étape 5) ;
+- un job Cloud Scheduler ([`infra/scheduler.tf`](../infra/scheduler.tf)) qui appelle `/health/db` tous les jours à 4 h 17 : le projet Supabase gratuit se met en pause après 7 jours sans activité sur la base, et `/health/db` y fait un `SELECT 1`. C'est gratuit (3 jobs par compte de facturation). Pour vérifier qu'il tourne : console Cloud Scheduler, colonne « Dernière exécution », ou `gcloud scheduler jobs run bobobidou-database-keepalive --location europe-west1` pour le lancer tout de suite.
 
 Terraform ne gère ni les **valeurs** des secrets, ni le **code** déployé. Les valeurs des secrets se retrouveraient en clair dans l'état Terraform : on les ajoute dans la console Secret Manager. Le code est déployé par `gcloud run deploy` (étape 5), et Terraform ignore l'image du service.
 
