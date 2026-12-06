@@ -28,6 +28,8 @@ resource "google_project_service" "apis" {
     # Workload Identity Federation, for GitHub Actions (github.tf)
     "iamcredentials.googleapis.com",
     "sts.googleapis.com",
+    # Keep-alive of the Supabase database (scheduler.tf)
+    "cloudscheduler.googleapis.com",
   ])
 
   service            = each.value

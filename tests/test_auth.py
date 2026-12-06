@@ -14,6 +14,13 @@ def test_health(client):
     assert client.get("/health").json() == {"status": "ok"}
 
 
+def test_health_db_unreachable(client):
+    # The test database URL points to nothing: 503, without leaking the error
+    response = client.get("/health/db")
+    assert response.status_code == 503
+    assert response.json() == {"status": "error", "database": "unreachable"}
+
+
 def test_protected_route_requires_a_token(client):
     assert client.delete("/bobobidou/account").status_code == 401
 
