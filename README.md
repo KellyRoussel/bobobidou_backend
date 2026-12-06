@@ -17,6 +17,7 @@ Il vient de [my-backend](https://github.com/KellyRoussel/my-backend), qui servai
 | Route | Auth | Rôle |
 |---|---|---|
 | `GET /health` | — | Réveil du service (appelé au lancement de l'app) |
+| `GET /health/db` | — | `SELECT 1` sur la base (503 si elle ne répond pas), appelé chaque semaine pour que le projet Supabase gratuit ne se mette pas en pause |
 | `GET /login/google/bobobidou` | — | URL de connexion Google |
 | `GET /auth/callback/bobobidou` | — | Retour de Google, redirige vers `bobobidou://auth` |
 | `GET /auth/exchange/bobobidou?code=…&state=…&service=GOOGLE` | — | Échange le code contre nos JWT |

@@ -50,6 +50,12 @@ def test_health(api):
     assert response.json() == {"status": "ok"}
 
 
+def test_health_db(api):
+    response = api.get("/health/db")
+    assert response.status_code == 200
+    assert response.json() == {"status": "ok", "database": "ok"}
+
+
 def test_openapi_schema(api):
     response = api.get("/openapi.json")
     assert response.status_code == 200
