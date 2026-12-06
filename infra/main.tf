@@ -163,10 +163,11 @@ resource "google_cloud_run_v2_service" "backend" {
   }
 
   lifecycle {
-    # Set by each `gcloud run deploy`
+    # Set by each `gcloud run deploy` (build_config: how `--source` built the image)
     ignore_changes = [
       client,
       client_version,
+      build_config,
       template[0].containers[0].image,
     ]
   }
